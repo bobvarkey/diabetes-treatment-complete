@@ -7,6 +7,7 @@ import { Callout, KeyRow, Pill, SectionCard, Stat } from "./shared";
 import FraxDecisionFlow from "./FraxDecisionFlow";
 import OsteoporosisClinicalRiskOverlay from "./OsteoporosisClinicalRiskOverlay";
 import { estimateFrax, type Sex } from "./fraxEstimate";
+import SignedScoreInput from "./SignedScoreInput";
 
 /**
  * Standalone FRAX calculator. Kept separate from the osteoporosis v2.0
@@ -107,7 +108,7 @@ export default function FraxApp() {
             <Input inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} />
           </Field>
           <Field label="Femoral-neck T-score">
-            <Input inputMode="decimal" value={fnT} onChange={(e) => setFnT(e.target.value)} />
+            <SignedScoreInput label="Femoral-neck T-score" value={fnT} onChange={setFnT} />
           </Field>
           <label className="flex items-end gap-2 text-sm">
             <Checkbox checked={useBmd} onCheckedChange={(v) => setUseBmd(!!v)} />

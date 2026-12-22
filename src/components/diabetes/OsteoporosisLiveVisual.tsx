@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import SignedScoreInput from "./SignedScoreInput";
 
 export function LiveCard({
   title,
@@ -158,13 +159,11 @@ export function LiveTextField({
       <label className="osteo-live-label" htmlFor={id}>
         {label}
       </label>
-      <input
-        id={id}
-        inputMode={inputMode}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="osteo-live-input"
-      />
+      {label.includes("T-score") || label.includes("Z-score") ? (
+        <SignedScoreInput id={id} label={label} value={value} onChange={onChange} />
+      ) : (
+        <input id={id} inputMode={inputMode} value={value} onChange={(e) => onChange(e.target.value)} className="osteo-live-input" />
+      )}
     </div>
   );
 }

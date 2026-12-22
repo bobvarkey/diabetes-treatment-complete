@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import SignedScoreInput from "./SignedScoreInput";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Callout, KeyRow, Pill } from "./shared";
 
@@ -239,7 +240,7 @@ export default function FraxDecisionFlow() {
         </div>
         <div className="space-y-1.5">
           <Label className="text-xs" htmlFor="frax-t">Lowest T-score (femoral neck / total hip / spine)</Label>
-          <Input id="frax-t" inputMode="decimal" value={tScore} onChange={(e) => setTScore(e.target.value)} placeholder="e.g. -2.7" />
+          <SignedScoreInput id="frax-t" label="Lowest T-score (femoral neck / total hip / spine)" value={tScore} onChange={setTScore} placeholder="e.g. -2.7" />
         </div>
       </div>
 

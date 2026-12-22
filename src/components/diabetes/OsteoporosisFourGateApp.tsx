@@ -330,6 +330,7 @@ export default function OsteoporosisFourGateApp() {
                           <Field title="Lowest valid T-score" hint="Standard adult pathway.">
                             <NumberField
                               value={state.lowest_valid_t_score}
+                              signedLabel="Lowest valid T-score"
                               onChange={(v) => set("lowest_valid_t_score", v)}
                               unit="SD"
                               step="0.1"
@@ -342,6 +343,7 @@ export default function OsteoporosisFourGateApp() {
                           >
                             <NumberField
                               value={state.lowest_valid_z_score}
+                              signedLabel="Lowest valid Z-score"
                               onChange={(v) => set("lowest_valid_z_score", v)}
                               unit="SD"
                               step="0.1"

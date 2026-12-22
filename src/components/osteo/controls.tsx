@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { label } from "@/lib/osteo/logic";
 import { Button } from "@/components/ui/button";
 import type { ReactNode } from "react";
+import { SignedNumberScoreInput } from "@/components/diabetes/SignedScoreInput";
 
 export function Field({
   title,
@@ -122,13 +123,16 @@ export function NumberField({
   unit,
   placeholder,
   step,
+  signedLabel,
 }: {
   value: number | null;
   onChange: (v: number | null) => void;
   unit?: string;
   placeholder?: string;
   step?: string;
+  signedLabel?: string;
 }) {
+  if (signedLabel) return <SignedNumberScoreInput value={value} onChange={onChange} label={signedLabel} />;
   return (
     <div className="flex max-w-56 items-center gap-2 rounded-xl bg-card/70 px-3 py-2 ring-1 ring-border focus-within:ring-2 focus-within:ring-ring">
       <input
