@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import PituitaryApoplexyRedFlags from "./PituitaryApoplexyRedFlags";
+import HypogonadismGuidance from "./HypogonadismGuidance";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 
 /* ------------------------------------------------------------------ logic */
@@ -1154,7 +1156,12 @@ function HypopituitarismWorkup() {
 
 export default function PituitaryApp() {
   return (
-    <div className="space-y-4">
+    <Tabs defaultValue="pituitary" className="w-full">
+      <TabsList className="h-auto flex-wrap">
+        <TabsTrigger value="pituitary">Pituitary</TabsTrigger>
+        <TabsTrigger value="hypogonadism">Hypogonadism</TabsTrigger>
+      </TabsList>
+      <TabsContent value="pituitary" className="space-y-4">
       <Evaluator />
       <PituitaryApoplexyRedFlags />
       <SheehanApp />
@@ -1166,7 +1173,9 @@ export default function PituitaryApp() {
       <MenSyndromes />
       <Polyglandular />
       <Abbrev />
-    </div>
+      </TabsContent>
+      <TabsContent value="hypogonadism"><HypogonadismGuidance /></TabsContent>
+    </Tabs>
   );
 }
 

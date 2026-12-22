@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add hypogonadism evidence and comparison figure in a dedicated tab, and six uploaded DKA teaching charts; verify tabs, images and preview health.
+
 - [x] Add the uploaded management-algorithm and medication-table charts to Osteoporosis, with zoom, captions, tests, and desktop/mobile verification.
 
 - [ ] Add uploaded risk-stratified categories, treatment pathways, report output, tests, and responsive verification to Osteoporosis.

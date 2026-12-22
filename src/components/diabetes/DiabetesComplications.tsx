@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { IwgdfRiskScreening, UlcerGradingFigures } from "./FootUlcerGuidance";
+import DkaTeachingCharts from "./DkaTeachingCharts";
 
 export default function DiabetesComplications() {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -237,6 +238,7 @@ export default function DiabetesComplications() {
         </TabsContent>
 
         <TabsContent value="dka" className="mt-6 space-y-4">
+          <DkaTeachingCharts />
           <CollapseAllProvider pageId="dka-emergency">
             <SectionCard
               id="dka-criteria"
