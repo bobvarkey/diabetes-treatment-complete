@@ -1,108 +1,37 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Scan, CheckCircle2, XCircle, RotateCcw } from "lucide-react";
 import { SectionCard, Callout, KeyRow, Pill } from "./shared";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-
-type Sex = "female" | "male" | "";
-
-interface DexaIntake {
-  sex: Sex;
-  age: string;
-  postmenopausal: boolean;
-  menopausalTransition: boolean;
-  discontinuingEstrogen: boolean;
-  lowBodyWeight: boolean;
-  priorFracture: boolean;
-  highRiskMedication: boolean;
-  boneLossCondition: boolean;
-  consideringTherapy: boolean;
-  onTherapy: boolean;
-  boneLossWouldChangeManagement: boolean;
-}
-
-const INITIAL: DexaIntake = {
-  sex: "",
-  age: "",
-  postmenopausal: false,
-  menopausalTransition: false,
-  discontinuingEstrogen: false,
-  lowBodyWeight: false,
-  priorFracture: false,
-  highRiskMedication: false,
-  boneLossCondition: false,
-  consideringTherapy: false,
-  onTherapy: false,
-  boneLossWouldChangeManagement: false,
-};
-
-function evaluateDexa(intake: DexaIntake): { indicated: boolean; reasons: string[] } | null {
-  const age = parseFloat(intake.age);
-  const hasAge = !isNaN(age);
-  if (!intake.sex && !hasAge) return null;
-
-  const reasons: string[] = [];
-  const hasRiskFactor = intake.lowBodyWeight || intake.priorFracture || intake.highRiskMedication || intake.boneLossCondition;
-  const hasClinicalRiskFactor = intake.lowBodyWeight || intake.priorFracture || intake.highRiskMedication;
-
-  if (intake.sex === "female" && hasAge && age >= 65) {
-    reasons.push("All women aged 65 years or older");
-  }
-  if (intake.sex === "male" && hasAge && age >= 70) {
-    reasons.push("All men aged 70 years or older");
-  }
-  if (intake.sex === "female" && intake.postmenopausal && hasAge && age < 65 && hasRiskFactor) {
-    reasons.push("Postmenopausal woman under 65 with risk factor for low bone mass");
-  }
-  if (intake.sex === "female" && intake.menopausalTransition && hasClinicalRiskFactor) {
-    reasons.push("Woman during menopausal transition with clinical fracture risk factor");
-  }
-  if (intake.sex === "female" && intake.discontinuingEstrogen && hasRiskFactor) {
-    reasons.push("Discontinuing estrogen with a standard indication for BMD testing");
-  }
-  if (intake.sex === "male" && hasAge && age < 70 && hasRiskFactor) {
-    reasons.push("Man under 70 with risk factor for low bone mass");
-  }
-  if (intake.priorFracture) {
-    reasons.push("Fragility fracture");
-  }
-  if (intake.boneLossCondition) {
-    reasons.push("Disease or condition associated with low bone mass or bone loss");
-  }
-  if (intake.highRiskMedication) {
-    reasons.push("Medication associated with low bone mass or bone loss");
-  }
-  if (intake.consideringTherapy) {
-    reasons.push("Being considered for pharmacologic osteoporosis therapy");
-  }
-  if (intake.onTherapy) {
-    reasons.push("Currently receiving pharmacologic osteoporosis therapy (monitor treatment effect)");
-  }
-  if (intake.boneLossWouldChangeManagement) {
-    reasons.push("Demonstration of bone loss would alter management");
-  }
-
-  return { indicated: reasons.length > 0, reasons };
-}
+import {
+  DIABETES_DXA_RISK_FACTORS,
+  INITIAL_DEXA_INTAKE,
+  evaluateDexa,
+  type DexaIntake,
+} from "./dexaLogic";
 
 function ToggleRow({
   label,
+  name,
   checked,
   onChange,
 }: {
-  label: string;
+  label: ReactNode;
+  name: string;
   checked: boolean;
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
-      <span className="text-sm">{label}</span>
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
+      <span className="min-w-0 break-words text-sm">{label}</span>
       <Button
         type="button"
         size="sm"
         variant={checked ? "default" : "outline"}
         aria-pressed={checked}
+        aria-label={name}
         onClick={() => onChange(!checked)}
+        className="shrink-0"
       >
         {checked ? "Yes" : "No"}
       </Button>
@@ -111,14 +40,14 @@ function ToggleRow({
 }
 
 export default function DexaScanApp() {
-  const [intake, setIntake] = useState<DexaIntake>(INITIAL);
+  const [intake, setIntake] = useState<DexaIntake>(INITIAL_DEXA_INTAKE);
   const set = <K extends keyof DexaIntake>(key: K, value: DexaIntake[K]) =>
     setIntake((prev) => ({ ...prev, [key]: value }));
 
   const result = useMemo(() => evaluateDexa(intake), [intake]);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <SectionCard
         id="dexa-indication-checker"
         title="DXA indication checker"
@@ -126,8 +55,8 @@ export default function DexaScanApp() {
         icon={<Scan className="h-5 w-5" />}
         defaultOpen
       >
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="space-y-3">
+        <div className="grid min-w-0 gap-6 md:grid-cols-2">
+          <div className="min-w-0 space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label>Sex</Label>
@@ -164,55 +93,102 @@ export default function DexaScanApp() {
               <div className="space-y-2">
                 <ToggleRow
                   label="Postmenopausal"
+                  name="Postmenopausal"
                   checked={intake.postmenopausal}
                   onChange={(v) => set("postmenopausal", v)}
                 />
                 <ToggleRow
                   label="In menopausal transition"
+                  name="In menopausal transition"
                   checked={intake.menopausalTransition}
                   onChange={(v) => set("menopausalTransition", v)}
                 />
                 <ToggleRow
                   label="Discontinuing estrogen"
+                  name="Discontinuing estrogen"
                   checked={intake.discontinuingEstrogen}
                   onChange={(v) => set("discontinuingEstrogen", v)}
                 />
               </div>
             )}
 
+            <ToggleRow
+              label="Diabetes"
+              name="Diabetes"
+              checked={intake.hasDiabetes}
+              onChange={(v) => set("hasDiabetes", v)}
+            />
+
+            {intake.hasDiabetes && (
+              <div className="min-w-0 space-y-2 rounded-md border border-border bg-muted/20 p-3">
+                <p className="text-sm font-medium">Diabetes-related DXA factors</p>
+                <ToggleRow
+                  label="History of fracture in adulthood"
+                  name="History of fracture in adulthood"
+                  checked={intake.adultFractureHistory}
+                  onChange={(v) => set("adultFractureHistory", v)}
+                />
+                {DIABETES_DXA_RISK_FACTORS.map((factor) => (
+                  <ToggleRow
+                    key={factor.key}
+                    name={factor.label}
+                    checked={intake[factor.key] === true}
+                    onChange={(v) => set(factor.key, v)}
+                    label={
+                      factor.newIn2027 ? (
+                        <>
+                          {factor.label}{" "}
+                          <span className="text-muted-foreground">(New in 2027)</span>
+                        </>
+                      ) : (
+                        factor.label
+                      )
+                    }
+                  />
+                ))}
+              </div>
+            )}
+
             <div className="space-y-2">
               <ToggleRow
                 label="Low body weight"
+                name="Low body weight"
                 checked={intake.lowBodyWeight}
                 onChange={(v) => set("lowBodyWeight", v)}
               />
               <ToggleRow
                 label="Prior fragility fracture"
+                name="Prior fragility fracture"
                 checked={intake.priorFracture}
                 onChange={(v) => set("priorFracture", v)}
               />
               <ToggleRow
                 label="High-risk medication use (e.g. glucocorticoids)"
+                name="High-risk medication use (e.g. glucocorticoids)"
                 checked={intake.highRiskMedication}
                 onChange={(v) => set("highRiskMedication", v)}
               />
               <ToggleRow
                 label="Disease/condition associated with bone loss"
+                name="Disease/condition associated with bone loss"
                 checked={intake.boneLossCondition}
                 onChange={(v) => set("boneLossCondition", v)}
               />
               <ToggleRow
                 label="Being considered for osteoporosis therapy"
+                name="Being considered for osteoporosis therapy"
                 checked={intake.consideringTherapy}
                 onChange={(v) => set("consideringTherapy", v)}
               />
               <ToggleRow
                 label="Currently on osteoporosis therapy (monitoring)"
+                name="Currently on osteoporosis therapy (monitoring)"
                 checked={intake.onTherapy}
                 onChange={(v) => set("onTherapy", v)}
               />
               <ToggleRow
                 label="Finding bone loss would change management"
+                name="Finding bone loss would change management"
                 checked={intake.boneLossWouldChangeManagement}
                 onChange={(v) => set("boneLossWouldChangeManagement", v)}
               />
@@ -221,19 +197,20 @@ export default function DexaScanApp() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setIntake(INITIAL)}
+              onClick={() => setIntake(INITIAL_DEXA_INTAKE)}
               className="text-muted-foreground"
             >
               <RotateCcw className="mr-2 h-4 w-4" /> Reset
             </Button>
           </div>
 
-          <div className="flex flex-col justify-center">
+          <div className="flex min-w-0 flex-col justify-center">
             {!result ? (
               <div className="rounded-lg border-2 border-dashed border-border p-8 text-center">
                 <Scan className="mx-auto mb-2 h-8 w-8 text-muted-foreground/40" />
                 <p className="text-sm text-muted-foreground">
-                  Enter sex and age, then tick any applicable risk factors to see whether DXA is indicated.
+                  Enter sex and age, then tick any applicable risk factors to see whether DXA is
+                  indicated.
                 </p>
               </div>
             ) : result.indicated ? (
@@ -308,8 +285,34 @@ export default function DexaScanApp() {
             <li>Disease or condition associated with low bone mass or bone loss</li>
             <li>Medication associated with low bone mass or bone loss</li>
             <li>Being considered for pharmacologic osteoporosis therapy</li>
-            <li>Currently receiving pharmacologic osteoporosis therapy — to monitor treatment effect</li>
+            <li>
+              Currently receiving pharmacologic osteoporosis therapy — to monitor treatment effect
+            </li>
             <li>Not on therapy, but demonstration of bone loss would alter management</li>
+          </ul>
+        </div>
+
+        <div className="mt-4 min-w-0 space-y-2" id="dexa-diabetes-indications">
+          <Pill tone="primary">Adults with diabetes</Pill>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            <li>Adults with diabetes aged ≥65 years, regardless of additional risk factors.</li>
+            <li>OR</li>
+            <li>
+              Postmenopausal women and men aged ≥50 years with diabetes who have a history of
+              fracture in adulthood or any of the following risk factors:
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                <li>
+                  <span className="font-medium">New in 2027:</span> Substantial or rapid weight loss
+                </li>
+                <li>Frequent hypoglycemia</li>
+                <li>Diabetes duration &gt;10 years</li>
+                <li>Use of insulin, thiazolidinediones, or sulfonylureas</li>
+                <li>A1C &gt;8%</li>
+                <li>Peripheral or autonomic neuropathy, retinopathy, or nephropathy</li>
+                <li>Frequent falls</li>
+                <li>Prednisone &gt;2.5 mg/day for ≥3 months</li>
+              </ul>
+            </li>
           </ul>
         </div>
 
