@@ -47,7 +47,7 @@ describe("DexaScanApp diabetes checker and reference", () => {
     expect(screen.queryByRole("button", { name: "Frequent hypoglycemia" })).toBeNull();
     await user.click(screen.getByRole("button", { name: "Diabetes" }));
     expect(screen.getByRole("button", { name: "Frequent hypoglycemia" })).toBeTruthy();
-    expect(screen.getByText("New in 2027")).toBeTruthy();
+    expect(screen.getByText("(New in 2027)")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Substantial or rapid weight loss" })).toBeTruthy();
   });
 

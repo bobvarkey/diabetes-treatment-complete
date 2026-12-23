@@ -137,7 +137,8 @@ export default function DexaScanApp() {
                     label={
                       factor.newIn2027 ? (
                         <>
-                          {factor.label} <span className="text-muted-foreground">New in 2027</span>
+                          {factor.label}{" "}
+                          <span className="text-muted-foreground">(New in 2027)</span>
                         </>
                       ) : (
                         factor.label
