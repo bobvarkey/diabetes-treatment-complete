@@ -40,6 +40,7 @@ const CalciumApp         = lazy(() => import("@/components/diabetes/CalciumApp")
 const AdrenalApp         = lazy(() => import("@/components/diabetes/AdrenalApp"));
 const ParathyroidApp     = lazy(() => import("@/components/diabetes/ParathyroidApp"));
 const PituitaryApp       = lazy(() => import("@/components/diabetes/PituitaryApp"));
+const MenopauseApp       = lazy(() => import("@/components/diabetes/MenopauseApp"));
 const LipidApp           = lazy(() => import("@/components/diabetes/LipidApp"));
 const Glp1ScreeningApp   = lazy(() => import("@/components/diabetes/Glp1ScreeningApp"));
 const GlucoPlan          = lazy(() => import("@/components/diabetes/GlucoPlan"));
@@ -82,7 +83,7 @@ export const Route = createFileRoute("/")({
 type SectionId =
   | "home" | "overview" | "assessment" | "treatment" | "complications" | "neuropathy" | "icodec" | "glp1-screening" | "diabetes-management"
   | "meal-planner" | "obesity" | "osteoporosis" | "frax" | "osteomalacia" | "vitamin-d" | "avn" | "steroids" | "thyroid" | "calcium" | "parathyroid" | "adrenal" | "pituitary" | "lipid"
-  | "dev";
+  | "menopause" | "dev";
 
 type GroupName = "Home" | "Diabetes" | "Obesity" | "Nutrition" | "Bone & Endocrine" | "Developer";
 
@@ -115,6 +116,7 @@ const SECTIONS: SectionMeta[] = [
   { id: "adrenal",      label: "Adrenal axis", icon: Zap,             blurb: "Cushing · Addison · ACTH stim · DST · LNSC · UFC", group: "Bone & Endocrine", keywords: "cushing addison adrenal insufficiency cortisol acth dst lnsc ufc dexamethasone stimulation crisis", tone: "bg-[oklch(0.94_0.10_100)] text-[oklch(0.38_0.16_100)] dark:bg-[oklch(0.32_0.10_100)] dark:text-[oklch(0.90_0.10_100)]" },
   { id: "lipid",        label: "Lipids",       icon: Droplets,        blurb: "Targets · statins · FH · PCSK9i · TG",            group: "Bone & Endocrine", keywords: "ldl hdl triglyceride statin ezetimibe pcsk9 inclisiran bempedoic acid icosapent familial hypercholesterolemia", tone: "bg-[oklch(0.94_0.10_330)] text-[oklch(0.38_0.18_330)] dark:bg-[oklch(0.32_0.10_330)] dark:text-[oklch(0.90_0.10_330)]" },
   { id: "dev",          label: "Dev Tools",    icon: Code2,           blurb: "Internal debugging & mock bridge",               group: "Developer",        keywords: "dev developer debug mock revenuecat wrapper bridge premium", tone: "bg-[oklch(0.94_0_0)] text-[oklch(0.35_0_0)] dark:bg-[oklch(0.30_0_0)] dark:text-[oklch(0.90_0_0)]" },
+  { id: "menopause", label: "Menopause", icon: Heart, blurb: "GSM · vaginal estrogen · formulations", group: "Bone & Endocrine", keywords: "menopause perimenopause postmenopause gsm genitourinary vaginal vulvar estrogen estradiol dryness dyspareunia recurrent uti urinary incontinence", tone: "bg-accent text-accent-foreground" },
 ];
 
 const GROUP_ORDER: GroupName[] = ["Home", "Diabetes", "Obesity", "Nutrition", "Bone & Endocrine", "Developer"];
@@ -443,6 +445,7 @@ function DiabetesTab() {
                           {s.id === "adrenal" && <AdrenalApp />}
                           {s.id === "parathyroid" && <ParathyroidApp />}
                           {s.id === "pituitary" && <PituitaryApp />}
+                          {s.id === "menopause" && <MenopauseApp />}
                           {s.id === "lipid" && <LipidApp />}
                           {s.id === "dev" && <DevPage />}
                         </Suspense>
