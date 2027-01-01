@@ -1,6 +1,13 @@
 import formulations from "@/assets/menopause-vaginal-estrogen-formulations.png.asset.json";
+import hormoneTherapy from "@/assets/menopause-hormone-therapy-first-line.jpeg.asset.json";
 import { Callout, KeyRow, SectionCard } from "./shared";
 import ClinicalReferenceFigure from "./ClinicalReferenceFigure";
+
+export const MENOPAUSE_FORMULATIONS_ALT =
+  "Vaginal estrogen formulations table comparing brand names, doses, dosing schedules, estimated monthly costs and patient considerations. Estradiol cream: Estrace 100 mcg per g, 0.5 g daily for 2 weeks then twice weekly, $6. Conjugated estrogen cream: Premarin 0.625 mg per g, 0.5 g daily for 2 weeks then twice weekly, $68. Estradiol tablets: Vagifem or Yuvafem 10 mcg, one tablet daily for 2 weeks then twice weekly, $170 or $60 respectively, placed with an applicator. Estradiol inserts: Imvexxy 4 or 10 mcg, one insert daily for 2 weeks then twice weekly, $85, placed with a finger. Estradiol ring: Estring 7.5 mcg per day, one ring for 90 days, $83; can be placed by a clinician or caregiver for limited dexterity. Cream can be applied to the urethra and vulva for moisturizing comfort. The table estimates costs using Lexicomp and GoodRx; costs vary by insurance and location.";
+
+export const MENOPAUSE_HORMONE_THERAPY_ALT =
+  "Menopause teaching chart. I used to reach for nonhormonal medications first for hot flashes and night sweats. Now I offer hormone therapy first-line for appropriate symptomatic patients, particularly those younger than 60 or within 10 years of menopause. Uterus intact: estrogen plus progestogen. No uterus: estrogen alone. Individualize based on contraindications, cardiovascular and breast cancer risk, and patient preference. What changed: the 2026 ACP guideline strongly recommends hormone therapy first-line for eligible patients with vasomotor symptoms, and in 2026 the FDA approved removal of certain risk statements from the boxed warnings of six hormone therapy products. This does not mean hormone therapy is risk-free. References: ACP, ACOG and FDA, 2026.";
 
 export default function MenopauseApp() {
   return (
@@ -27,9 +34,28 @@ export default function MenopauseApp() {
         title="Vaginal estrogen formulations"
         width={1963}
         height={692}
-        alt="Vaginal estrogen formulations table comparing brand names, doses, dosing schedules, estimated monthly costs and patient considerations. Estradiol cream: Estrace 100 mcg per g, 0.5 g daily for 2 weeks then twice weekly, $6. Conjugated estrogen cream: Premarin 0.625 mg per g, 0.5 g daily for 2 weeks then twice weekly, $68. Estradiol tablets: Vagifem or Yuvafem 10 mcg, one tablet daily for 2 weeks then twice weekly, $170 or $60 respectively, placed with an applicator. Estradiol inserts: Imvexxy 4 or 10 mcg, one insert daily for 2 weeks then twice weekly, $85, placed with a finger. Estradiol ring: Estring 7.5 mcg per day, one ring for 90 days, $83; can be placed by a clinician or caregiver for limited dexterity. Cream can be applied to the urethra and vulva for moisturizing comfort. The table estimates costs using Lexicomp and GoodRx; costs vary by insurance and location."
+        alt={MENOPAUSE_FORMULATIONS_ALT}
       />
       <p className="text-xs text-muted-foreground">The uploaded table’s costs are source estimates, not current local prices; insurance and location affect cost.</p>
+
+      <SectionCard id="menopause-hormone-therapy" title="Hormone therapy for vasomotor symptoms" collapsible={false}>
+        <KeyRow k="First-line" v="Hormone therapy first-line for appropriate symptomatic patients, particularly those younger than 60 or within 10 years of menopause." />
+        <KeyRow k="Uterus intact" v="Estrogen plus progestogen." />
+        <KeyRow k="No uterus" v="Estrogen alone." />
+        <KeyRow k="Individualize" v="Based on contraindications, cardiovascular and breast cancer risk, and patient preference." />
+        <KeyRow k="What changed" v="The 2026 ACP guideline strongly recommends hormone therapy first-line for eligible patients with vasomotor symptoms. In 2026, the FDA approved removal of certain risk statements from the boxed warnings of six hormone therapy products." />
+        <Callout tone="warning" title="Not risk-free">
+          Removing selected boxed-warning statements does not mean hormone therapy is risk-free. Confirm contraindications and weigh cardiovascular and breast cancer risk before prescribing.
+        </Callout>
+      </SectionCard>
+
+      <ClinicalReferenceFigure
+        src={hormoneTherapy.url}
+        title="Hormone therapy first-line for vasomotor symptoms"
+        width={1206}
+        height={1381}
+        alt={MENOPAUSE_HORMONE_THERAPY_ALT}
+      />
 
       <SectionCard id="menopause-evidence" title="Evidence summary" collapsible={false}>
         <div className="space-y-3 text-sm leading-relaxed">
