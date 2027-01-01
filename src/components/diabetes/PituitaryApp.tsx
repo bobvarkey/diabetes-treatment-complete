@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import PituitaryApoplexyRedFlags from "./PituitaryApoplexyRedFlags";
 import HypogonadismGuidance from "./HypogonadismGuidance";
+import EndocrineGuidelineFigure from "./EndocrineGuidelineFigures";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 
@@ -1163,6 +1164,7 @@ export default function PituitaryApp() {
       </TabsList>
       <TabsContent value="pituitary" className="space-y-4">
       <Evaluator />
+      <EndocrineGuidelineFigure chart="acromegaly" />
       <PituitaryApoplexyRedFlags />
       <SheehanApp />
       <PituitaryMriChecklist />

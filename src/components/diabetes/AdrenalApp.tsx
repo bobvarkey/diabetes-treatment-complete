@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BookOpen, Calculator, FlaskConical, Stethoscope } from "lucide-react";
 import { SectionCard, KeyRow, Pill, Callout, Stat } from "./shared";
 import difficultDiabetesAsset from "@/assets/difficult-diabetes.png.asset.json";
+import EndocrineGuidelineFigure from "./EndocrineGuidelineFigures";
 import { useImageViewer } from "@/components/ImageViewer";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -702,6 +703,7 @@ export default function AdrenalApp() {
       <Overview />
       <CushingCalc />
       <AIcalc />
+      <EndocrineGuidelineFigure chart="aldosteronism" />
       <MACSWorkup />
       <FirstLineTests />
       <References />

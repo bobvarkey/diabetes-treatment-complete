@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add the uploaded aldosteronism, steroid-induced adrenal failure and acromegaly charts to matching sections; verify chart loading and enlargement on desktop and phone.
+
 - [x] Add Menopause with supplied GSM guidance and the vaginal estrogen chart; verify navigation, enlargement and phone layout.
 
 - [x] Add hypogonadism evidence and comparison figure in a dedicated tab, and six uploaded DKA teaching charts; verify tabs, images and preview health.
