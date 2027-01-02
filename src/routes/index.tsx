@@ -109,7 +109,7 @@ const SECTIONS: SectionMeta[] = [
   { id: "vitamin-d",    label: "Vitamin D correction", icon: Droplets, blurb: "Loading & maintenance protocol",          group: "Bone & Endocrine", keywords: "vitamin d deficiency correction loading protocol cholecalciferol", tone: "bg-[oklch(0.94_0.10_45)] text-[oklch(0.38_0.16_45)] dark:bg-[oklch(0.32_0.10_45)] dark:text-[oklch(0.90_0.10_45)]" },
   { id: "avn",          label: "Avascular necrosis", icon: Bone,            blurb: "Pathogenesis · SATS causes · sites",             group: "Bone & Endocrine", keywords: "avn avascular necrosis bone death hip scaphoid trauma steroids alcohol sickle cell sats", tone: "bg-[oklch(0.94_0.10_260)] text-[oklch(0.40_0.18_260)] dark:bg-[oklch(0.32_0.10_260)] dark:text-[oklch(0.90_0.10_260)]" },
   { id: "steroids",     label: "Steroids",     icon: FlaskConical,    blurb: "Potency · taper · monitoring",                   group: "Bone & Endocrine", keywords: "prednisone taper cortisol hpa hydrocortisone", tone: "bg-[oklch(0.94_0.10_70)] text-[oklch(0.38_0.14_70)] dark:bg-[oklch(0.32_0.10_70)] dark:text-[oklch(0.90_0.10_70)]" },
-  { id: "thyroid",      label: "Thyroid",      icon: Gauge,           blurb: "TFTs · hypo/hyper · storm · nodules · pregnancy", group: "Bone & Endocrine", keywords: "tsh t4 levothyroxine graves ted teprotumumab tirads", tone: "bg-[oklch(0.94_0.10_170)] text-[oklch(0.38_0.14_170)] dark:bg-[oklch(0.32_0.10_170)] dark:text-[oklch(0.90_0.10_170)]" },
+  { id: "thyroid",      label: "Thyroid",      icon: Gauge,           blurb: "TFTs · hypo/hyper · storm · nodules · pregnancy", group: "Bone & Endocrine", keywords: "tsh t4 levothyroxine graves ted teprotumumab tirads subclinical hyperthyroidism trab tsi raiu biotin ata ross", tone: "bg-[oklch(0.94_0.10_170)] text-[oklch(0.38_0.14_170)] dark:bg-[oklch(0.32_0.10_170)] dark:text-[oklch(0.90_0.10_170)]" },
   { id: "calcium",      label: "Calcium",      icon: TestTube,        blurb: "Total vs ionized · stop albumin-adjusted Ca",   group: "Bone & Endocrine", keywords: "calcium ionized albumin payne corrected iof ifcc kdigo hypocalcemia hypercalcemia", tone: "bg-[oklch(0.94_0.10_230)] text-[oklch(0.38_0.16_230)] dark:bg-[oklch(0.32_0.10_230)] dark:text-[oklch(0.90_0.10_230)]" },
   { id: "parathyroid", label: "Parathyroid",  icon: TestTube,        blurb: "Ca × PTH pattern · hypo vs hyper vs secondary",   group: "Bone & Endocrine", keywords: "pth parathyroid hyperparathyroidism hypoparathyroidism fhh secondary calcium phosphate magnesium ckd vitamin d urine calcium", tone: "bg-[oklch(0.94_0.10_310)] text-[oklch(0.38_0.16_310)] dark:bg-[oklch(0.32_0.10_310)] dark:text-[oklch(0.90_0.10_310)]" },
   { id: "pituitary",   label: "Pituitary",    icon: Brain,           blurb: "Micro/macroadenoma · hypogonadism · MEN · polyglandular",        group: "Bone & Endocrine", keywords: "pituitary adenoma microadenoma macroadenoma prolactinoma acromegaly cushing apoplexy men1 men2 men4 aps apeced schmidt polyglandular hypopituitarism hypogonadism testosterone organic functional hpt late-onset", tone: "bg-[oklch(0.94_0.10_280)] text-[oklch(0.38_0.16_280)] dark:bg-[oklch(0.32_0.10_280)] dark:text-[oklch(0.90_0.10_280)]" },
@@ -120,6 +120,15 @@ const SECTIONS: SectionMeta[] = [
 ];
 
 const GROUP_ORDER: GroupName[] = ["Home", "Diabetes", "Obesity", "Nutrition", "Bone & Endocrine", "Developer"];
+/** Subsection hashes that live inside a tool rather than naming a top-level nav id. */
+const HASH_SECTION_ALIASES: Record<string, SectionId> = {
+  "subclinical-hyperthyroidism": "thyroid",
+};
+
+function sectionFromHash(hashId: string): SectionId | null {
+  if (SECTIONS.some((s) => s.id === hashId)) return hashId as SectionId;
+  return HASH_SECTION_ALIASES[hashId] ?? null;
+}
 // Sunburst hierarchy derived from the nav config: groups = sections, tools = pages (Home itself excluded).
 const TOOL_ITEMS = SECTIONS.filter((s) => s.id !== "home");
 const TOOL_GROUP_ORDER = GROUP_ORDER.filter((g) => g !== "Home");
@@ -299,8 +308,30 @@ function DiabetesTab() {
   useEffect(() => {
     // Fresh load opens Home; an explicit #section hash deep-links to that tool.
     const hashId = window.location.hash.slice(1);
-    if (hashId && SECTIONS.some((s) => s.id === hashId)) setActive(hashId as SectionId);
+    const section = hashId ? sectionFromHash(hashId) : null;
+    if (section) setActive(section);
   }, []);
+  useEffect(() => {
+    if (!active) return;
+    const hashId = window.location.hash.slice(1);
+    if (!hashId || HASH_SECTION_ALIASES[hashId] !== active) return;
+    let cancelled = false;
+    let tries = 0;
+    const tryScroll = () => {
+      if (cancelled) return;
+      const el = document.getElementById(hashId);
+      if (el) {
+        window.dispatchEvent(new CustomEvent("opensection", { detail: { id: hashId } }));
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (tries++ < 50) window.setTimeout(tryScroll, 50);
+    };
+    tryScroll();
+    return () => {
+      cancelled = true;
+    };
+  }, [active]);
   const colors = useThemeColors();
 
   const accessibleFg = useMemo(() => ensureContrast(colors.foreground, colors.background), [colors.foreground, colors.background]);
