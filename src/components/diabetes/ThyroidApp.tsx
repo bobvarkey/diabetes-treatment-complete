@@ -4,6 +4,7 @@ import { SectionCard, KeyRow, Pill as Tag, Callout } from "./shared";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import teprotumumabTed from "@/assets/teprotumumab-ted.png.asset.json";
+import SubclinicalHyperthyroidismFigure from "./SubclinicalHyperthyroidismFigure";
 
 
 /* ---------- JTA / Akamizu thyroid storm evaluator ---------- */
@@ -403,6 +404,8 @@ export default function ThyroidApp() {
           </div>
         </div>
       </SectionCard>
+
+      <SubclinicalHyperthyroidismFigure />
 
       <SectionCard
         id="ted-teprotumumab"
